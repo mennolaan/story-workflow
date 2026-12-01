@@ -56,6 +56,34 @@ With `/story` (the story-workflow plugin), set the `review` block of `.claude/st
 }
 ```
 
+## Sandboxed sessions
+
+In a session with the Claude Code Bash sandbox on, the runners need more than the sandbox gives by default:
+
+- **Codex** (`run-adversarial.sh`, `run-heads.sh`): the Codex client must reach its provider (`chatgpt.com` with a ChatGPT login) and use its own state under `~/.codex`.
+- **Grok** (`run-grok.sh`): `cli-chat-proxy.grok.com:443` and `~/.grok/auth.json`.
+- **A reviewed tree** (`prepare-scope.sh` for a head that is not checked out; `run-grok.sh` for every branch and plan review): `git worktree add` writes to `worktrees/` in the common git directory. In a session that itself runs in a git worktree, that directory is in the main checkout, outside the folder the sandbox lets the session write.
+- **`configure-prs`**: `watch.py` writes under `~/.claude/review-watch` and calls Azure DevOps, Codex and a headless Claude.
+
+Prefer a scoped allowance (the host, the write path) where that is enough. Otherwise run the runners outside the sandbox with `sandbox.excludedCommands` in `~/.claude/settings.json`:
+
+```json
+"sandbox": {
+  "excludedCommands": [
+    "/Users/me/.claude/plugins/cache/story-workflow/review-panel/0.4.1/skills/review-panel/scripts/prepare-scope.sh *",
+    "/Users/me/.claude/plugins/cache/story-workflow/review-panel/0.4.1/skills/review-panel/scripts/run-heads.sh *"
+  ]
+}
+```
+
+- Use the installed path of the plugin on your machine, one entry per script. The path holds the plugin version, so check the entries after a plugin update.
+- The entry is matched against the text of the Bash call. That is why the skills run each script as a standalone command by its bare absolute path: a quoted path, or a call with a `cd`, a pipe or a second command, was seen to run inside the sandbox anyway (reported 2026-12-01, not re-verified against Claude Code itself).
+- `configure-prs` runs `python3 <path>/watch.py <subcommand>`, so its entry starts with `python3`.
+- An excluded runner and everything it starts run without the sandbox. The runners source `scope.env` from the scope folder you pass.
+- The exact matching rules are in the Claude Code docs: <https://code.claude.com/docs/en/sandboxing>.
+
+A blocked run shows as `Operation not permitted` from `git worktree add`, or as a network error in `adversarial.log` or `heads/<head>.log`.
+
 ## Review teammates' pull requests (Azure DevOps)
 
 `/review-panel:configure-prs` reviews your teammates' pull requests as they come

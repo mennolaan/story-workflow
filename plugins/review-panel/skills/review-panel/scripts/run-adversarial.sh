@@ -89,5 +89,5 @@ print(f"verdict: {rev.get('verdict')}; findings: {len(findings)}; codex status: 
 PY
   echo "finished $(date -u +%Y-%m-%dT%H:%M:%SZ)" >&2
 else
-  echo "FAIL: adversarial review exited non-zero; see ${scope}/adversarial.log" >&2; exit 1
+  echo "FAIL: adversarial review exited non-zero; see ${scope}/adversarial.log. A network or permission error there in a sandboxed session: see 'Sandboxed sessions' in the review-panel README" >&2; exit 1
 fi
