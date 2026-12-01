@@ -16,8 +16,12 @@ tokens only in the judge turn.
 
 Paths: `scripts/` and `heads/` below are
 `${CLAUDE_PLUGIN_ROOT}/skills/review-panel/scripts/` and
-`${CLAUDE_PLUGIN_ROOT}/skills/review-panel/heads/`. Run every script by that
-absolute path, in double quotes, from the repo under review.
+`${CLAUDE_PLUGIN_ROOT}/skills/review-panel/heads/`. Run every script as a standalone Bash command
+from the repo under review, by that expanded absolute path: the bare path when it
+is shell-safe (no space, glob or other shell metacharacter), otherwise quoted
+as one argument. No `cd`, pipe, heredoc or second command in the same call: a
+sandbox exception of the user matches the command text (README, "Sandboxed
+sessions").
 
 ## When
 
