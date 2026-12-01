@@ -13,9 +13,13 @@ This session then waits at zero tokens while a script polls Azure DevOps. When
 a PR needs review it wakes, reviews it with the review-panel procedure and
 posts the result on the PR. Nothing here depends on the repo the session is in.
 
-`W` below is `"${CLAUDE_PLUGIN_ROOT}/skills/configure-prs/scripts/watch.py"`, and
-`P` is `"${CLAUDE_PLUGIN_ROOT}/skills/review-panel/scripts"`. Run them by those
-absolute paths, in double quotes.
+`W` below is `${CLAUDE_PLUGIN_ROOT}/skills/configure-prs/scripts/watch.py`, and
+`P` is `${CLAUDE_PLUGIN_ROOT}/skills/review-panel/scripts`. Run each command as a
+standalone Bash command by those expanded absolute paths: the bare path when it
+is shell-safe (no space, glob or other shell metacharacter), otherwise quoted
+as one argument. No `cd`, pipe, heredoc or second command in the same call: a
+sandbox exception of the user matches the command text (README, "Sandboxed
+sessions").
 
 ## 1. Configure
 

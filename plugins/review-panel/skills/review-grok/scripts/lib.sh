@@ -47,7 +47,7 @@ reviewed_tree() {
   if [ -n "${TREE:-}" ]; then echo "${TREE}"; return 0; fi
   tree="$(mktemp -d "${tmp%/}/review-grok-tree.XXXXXX")"
   git -C "${repo}" worktree add --quiet --detach "${tree}" "${HEAD_SHA}" >&2 \
-    || { rm -rf "${tree}"; echo "FAIL: could not add a worktree at ${HEAD_SHA:0:12} in ${tree}; see the git error above" >&2; return 1; }
+    || { rm -rf "${tree}"; echo "FAIL: could not add a worktree at ${HEAD_SHA:0:12} in ${tree}; see the git error above. 'Operation not permitted' means a sandbox refused the write to $(git -C "${repo}" rev-parse --git-common-dir 2>/dev/null)/worktrees: see 'Sandboxed sessions' in the review-panel README" >&2; return 1; }
   echo "${tree}"
 }
 
