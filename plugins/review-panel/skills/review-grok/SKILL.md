@@ -13,8 +13,12 @@ judging runs in the main thread on the session model.
 
 Paths: `scripts/`, `prompts/` and `schemas/` below are folders of
 `${CLAUDE_PLUGIN_ROOT}/skills/review-grok/`. The review-panel skill is
-`${CLAUDE_PLUGIN_ROOT}/skills/review-panel/`. Run every script by its
-absolute path, in double quotes, from the repo under review.
+`${CLAUDE_PLUGIN_ROOT}/skills/review-panel/`. Run every script as a standalone Bash command
+from the repo under review, by its expanded absolute path: the bare path when it
+is shell-safe (no space, glob or other shell metacharacter), otherwise quoted
+as one argument. No `cd`, pipe, heredoc or second command in the same call: a
+sandbox exception of the user matches the command text (README, "Sandboxed
+sessions").
 
 ## The procedure is the review-panel procedure
 

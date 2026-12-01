@@ -109,5 +109,5 @@ for i in "${!pids[@]}"; do
   printf '%s\t%s\t%s\t%s\t%s\n' "${names[$i]}" "${st}" "${bytes}" "${started}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "${scope}/heads/status.tsv"
 done
 cat "${scope}/heads/status.tsv" >&2
-[ "${rc}" = 0 ] && echo "heads complete: ${scope}/heads" || echo "heads finished with failures (rc=1); usable outputs listed above" >&2
+[ "${rc}" = 0 ] && echo "heads complete: ${scope}/heads" || echo "heads finished with failures (rc=1); usable outputs listed above. A log that shows a network or permission error in a sandboxed session: see 'Sandboxed sessions' in the review-panel README" >&2
 exit "${rc}"

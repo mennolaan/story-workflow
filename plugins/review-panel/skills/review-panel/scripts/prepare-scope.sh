@@ -194,7 +194,7 @@ if [ "${mode}" = branch ] && [ "${head_sha}" != "$(git rev-parse HEAD)" ]; then
   tree_dir="$(mktemp -d "${tmp_root%/}/review-panel-tree.XXXXXX")"
   tree_dir="$(cd "${tree_dir}" && pwd -P)"
   git worktree add --quiet --detach "${tree_dir}" "${head_sha}" >&2 \
-    || { rm -rf "${tree_dir}"; echo "FAIL: could not add a worktree at ${head_sha:0:12} in ${tree_dir}; see the git error above" >&2; exit 1; }
+    || { rm -rf "${tree_dir}"; echo "FAIL: could not add a worktree at ${head_sha:0:12} in ${tree_dir}; see the git error above. 'Operation not permitted' means a sandbox refused the write to $(git rev-parse --git-common-dir 2>/dev/null)/worktrees: see 'Sandboxed sessions' in the review-panel README" >&2; exit 1; }
   echo "reviewed tree: ${tree_dir} (detached at ${head_sha:0:12}; the checkout stays at $(git rev-parse --short HEAD)); remove it after the docket: prepare-scope.sh --cleanup ${out_abs}" >&2
 fi
 {
