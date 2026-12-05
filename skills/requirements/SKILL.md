@@ -67,6 +67,13 @@ never import them into another story. Research and limits are recorded in
    and identify the smallest missing decision; group related questions for the
    orchestrator. Do not require certainty about every low-impact implementation
    detail, invent estimates as facts, or create board items without authority.
+7. When the story lives on Azure DevOps, load the devops-items skill before
+   anything goes to the board. It maps this refinement onto the team standard:
+   the user story sentence, Gegeven / Wanneer / Dan in the Acceptance Criteria
+   field, each open question in its question form under Open vragen, each
+   dependency as a Predecessor or Successor link, and the Definition of Ready
+   check. Requirement ids, coverage maps, slices and eval plans stay in
+   `requirements.md`; they are builder detail and do not go on the board.
 
 The planner copies approved in-scope requirements into `acceptance.json`:
 

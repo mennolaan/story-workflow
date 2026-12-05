@@ -310,6 +310,7 @@ The context rule acts only at a turn boundary, and the orchestrator hears nothin
 - `hooks/role-guard.sh` of this plugin enforces this for bound child roles: it denies questions to the user, pushes, PR, board and pipeline writes, outward MCP and session tools, and writes to the binding and settings files.
 - `hooks/board-read-guard.sh` of this plugin keeps board reads on haiku, in every session of the repo: only the story-reader agent reads stories, tasks and issues. `board.reader: false` in the config turns it off.
 - Both guards block the call when they fail (`onFailure: block` in `hooks/hooks.json`). The exact rules are in `guards.md` beside this file.
+- Load the devops-items skill before every board write on Azure DevOps: a new item, a description, a comment, a link, a tag. It holds the team standard and its checklist. Show the user the draft and get a yes before it posts.
 - Give each board write a short output, for example `-o none` or `--query id` for `az boards`. Check a write by its own output, not by a second read.
 
 ## Context rule
