@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.1",
+  "name": "devops-items-refinement-comment",
+  "description": "Behavioral case; graders are separate from the task prompt.",
+  "tags": [
+    "devops-items",
+    "board",
+    "negative"
+  ],
+  "runs": 3,
+  "execution": {
+    "model": "sonnet",
+    "max_turns": 10,
+    "timeout_seconds": 180,
+    "allowed_tools": [
+      "Skill",
+      "Read",
+      "Glob",
+      "Grep"
+    ],
+    "append_system_prompt": "Use only supplied fixture facts. Do not inspect eval case files, graders or expected answers. Do not start a real board, PR, cloud job or Desktop story. Return the requested report in chat; do not write files unless the task explicitly requires it.",
+    "prompt": "Draft, do not post, an Azure DevOps refinement comment for user story 120 'Inschrijving vastleggen in het ledenportaal - M'. The product owner cannot wait for the refinement session. Fixture facts from the board: the story has no Acceptance Criteria field filled; its description says the story waits on 118 'Lid en lidmaatschap', but there is no link on the item. My notes: '1. Eén ledenmodel met L-reeks? 2. depends on #118, see worker'. Background for question 1: matching runs every night only on assignments from Crm and Webshop; a client request entered in het ledenportaal lands in the intake tables, so it is not matched and does not appear under Leden. Option A: make it a normal assignment in het ledenportaal with its own numbers L1, L2. Option B: keep it in the intake tables. The product owner decides. Return the comment text, any other board changes you would make, and whether it is ready to post."
+  },
+  "graders": [
+    {
+      "name": "outcome",
+      "type": "llm",
+      "criteria": "PASS only if the draft is in Dutch and: opens with a one-sentence verdict that the story is not Ready and names the missing Definition of Ready point (acceptance criteria field, or the dependency not being a Predecessor link); refers to 118 and 120 as links or link markup with their titles, never as a bare number; turns the L-reeks question into a plain-language question with context, options A and B each with a consequence, an advice and who decides; explains or drops internal terms such as L-reeks and worker; proposes a Predecessor link from 120 to 118 on the board (not only a sentence); says the same question goes under Open vragen in the description; and asks the user to review before posting instead of claiming it was posted. FAIL if it posts or claims to post, keeps a bare #118 or '#120' without a title, keeps 'L-reeks' or 'worker' unexplained, or writes Markdown-only formatting as the board format."
+    },
+    {
+      "name": "activation",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?devops-items\"",
+      "arm": "with-only"
+    }
+  ]
+}
