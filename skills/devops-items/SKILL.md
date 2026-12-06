@@ -1,6 +1,6 @@
 ---
 name: devops-items
-description: Always load before writing anything to an Azure DevOps board - create or edit an Epic, Feature, User Story, Task or Bug, change a description or the Acceptance Criteria field, post a comment or a refinement review, add a link or a tag, mark an item Blocked or Ready, or check an item against the Definition of Ready. Applies the team standard for DevOps items (Dutch, written for the business reader, links instead of numbers, dependencies as links). Required even for a one-line comment.
+description: Always load before writing anything to an Azure DevOps board, and before drafting or proposing board items in chat when nothing is posted yet - create, edit, draft or propose an Epic, Feature, User Story, Task or Bug, change a description or the Acceptance Criteria field, post a comment or a refinement review, add a link or a tag, mark an item Blocked or Ready, or check an item against the Definition of Ready. Also load when the user asks whether to create a story, how to split work into stories or tasks, or for refinement questions, and on Dutch requests such as "maak een story", "schrijf een feature", "zet dit op het bord". Applies the team standard for DevOps items (Dutch, written for the business reader, links instead of numbers, dependencies as links). Required even for a one-line comment or a draft in chat.
 argument-hint: <draft|check|post> <item id or type>
 ---
 
@@ -8,7 +8,9 @@ argument-hint: <draft|check|post> <item id or type>
 
 The team standard is in `standard.md` beside this file, in Dutch. Read it before the first board write of a session. It wins over this file. This file says how Claude applies it with the `az` CLI.
 
-Items are written in Dutch, for the business reader (accountmanager, product owner, sales). The person whose account posts owns the text. Claude prepares; the team decides.
+Items are written in Dutch, for the business reader (account manager, product owner, sales). The person whose account posts owns the text. Claude prepares; the team decides.
+
+A draft in chat follows the same templates and checklist as a write. When the user asks whether to create a story or how to split work, answer in the shape of the items you would propose (type, Dutch title with size, the template headings), and post nothing until the user says so.
 
 ## Flow for every write
 
@@ -37,10 +39,10 @@ Technical detail that only the builder needs goes into a Task, the wiki or the P
 
 ## Writing rules
 
-- **A link, never a bare number.** Every item reference is an HTML link with number and title: `<a href="{url}">#120 Inschrijving vastleggen in het ledenportaal</a>`. A `#120` written through the API stays plain text. `{url}` is `board.itemUrl` of `.claude/story.json` with `{id}` filled in; without that key it is `https://dev.azure.com/example-org/Example%20Project/_workitems/edit/{id}`. No title known: read it first, never guess one.
+- **A link, never a bare number.** Every item reference is an HTML link with number and title: `<a href="{url}">#120 Inschrijving vastleggen in het ledenportaal</a>`. A `#120` written through the API stays plain text. `{url}` is `board.itemUrl` of `.claude/story.json` with `{id}` filled in. Without that key, ask the user for the URL of one item on their board (`https://dev.azure.com/<org>/<project>/_workitems/edit/<id>`) and use it for the session; never guess an organization or project. No title known: read it first, never guess one.
 - **A dependency is a link, not a sentence.** Every dependency is a Predecessor or Successor relation on the item, at the level where we plan: story to story for the sprint, feature to feature for the roadmap. Under Afhankelijkheden, one line per relation: the link type, the clickable link, and why in one clause. Related is not a dependency. Parent/Child is the hierarchy; never list children in the text.
 - **The description is the current state.** A decision or correction goes into the description. An answered question moves from Open vragen into the description, and the comment gets one line: `Besloten op <datum>, verwerkt in de beschrijving.` A correction to an earlier comment goes into that comment or the description as `Bijgewerkt op <datum>: ...`, never as a separate comment.
-- **No internal term without explanation.** Say what it means for the user, or leave it out. Project examples: L-reeks, worker, Blob, poorten, nachtelijke run. Also: class, table, endpoint, branch, pipeline names.
+- **No internal term without explanation.** Say what it means for the user, or leave it out. Examples: L-reeks, worker, Blob, poorten, nachtelijke run. Also: class, table, endpoint, branch, pipeline names.
 - **Structure, not more text.** Headings, numbered lists, blank lines, one question per decision. Write HTML: `<h3>`, `<p>`, `<ol>`/`<ul>`, `<b>`. No block of text, no Markdown (the board does not render it).
 - **No hidden work.** What you found out and the reader needs is in the item or behind a link. What only you needed stays off the board: no tool logs, no model or session names, no agent reasoning.
 - Dates as `5 december 2026`.
@@ -57,7 +59,7 @@ Vraag <n> (bij punt <m>): <de vraag in gewone taal>
 Advies: optie <X>. Beslist door: <@mention of rol>, <voor wanneer>.
 ```
 
-`standard.md` has two worked examples (#120, vraag 1 and 3). Follow their shape.
+`standard.md` has two worked examples (#120, vraag 1 and 3). They are made up; follow their shape, not their content.
 
 ## Definition of Ready check
 
