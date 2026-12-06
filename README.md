@@ -75,7 +75,7 @@ To work on the plugin, clone this repo and add the clone to `env.CLAUDE_CODE_PLU
 | `baseBranch` | The branch that feature branches start from and PRs target, for example `main`. |
 | `branch` | The feature branch name. `{id}` is the work item id, `{slug}` the short name. |
 | `board.show` | The command that prints a story and its tasks. `{id}` is the work item id. The story-reader agent runs it. Its words before the first `{` word or option count as a board read, for example `gh issue view`. |
-| `board.itemUrl` | The browser URL of a work item, with `{id}`. The devops-items skill writes every item reference as a link to it. Default `https://dev.azure.com/example-org/Example%20Project/_workitems/edit/{id}`. |
+| `board.itemUrl` | The browser URL of a work item, with `{id}`. The devops-items skill writes every item reference as a link to it. Required for item links: without it the skill asks you for the URL and never guesses one. |
 | `board.reader` | `false` turns the board-read guard off. Default on. |
 | `board.reads` | Extra board read commands, as Perl regexes. They match like `guard.deny`, for example `^jira\\s+issue\\s+view\\b`. |
 | `board.readTools` | MCP tools that read the board, as Perl regexes. A regex must match the whole tool name, for example `mcp__github__(get_issue\|list_issues\|search_issues)`. Only the story-reader agent may call them. |

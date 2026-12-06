@@ -48,7 +48,7 @@ Een afhankelijkheid bestaat alleen als link op het bord. De tekst legt in één 
 2. Niveau. Leg de link op het niveau waar je plant. Voor de roadmap: feature naar feature, zodat Delivery Plans de lijn tonen. Voor de sprint: story naar story, zodat het team ziet welke story precies wacht. Alleen een link tussen features verbergt welke story geblokkeerd is.
 3. In de tekst. Onder Afhankelijkheden staat per link één regel: de klikbare link met nummer en titel, en waarom.
 4. Verwijzingen. Schrijf nooit alleen een nummer. Schrijf altijd een klikbare link met titel, bijvoorbeeld #120 Inschrijving vastleggen in het ledenportaal.
-5. Via een AI-hulpmiddel of de API. Een #120 die een script of de API in een beschrijving of comment zet, wordt geen link. Op #135 Ledenimport uit het oude systeem staan de nummers daarom als platte tekst (gecontroleerd op 5 december 2026). Het hulpmiddel schrijft een gewone link naar `https://dev.azure.com/example-org/Example%20Project/_workitems/edit/<nummer>` en legt daarnaast de echte link (Predecessor, Successor of Related) op het item.
+5. Via een AI-hulpmiddel of de API. Een #120 die een script of de API in een beschrijving of comment zet, wordt geen link; het nummer blijft platte tekst (gecontroleerd op 5 december 2026). Het hulpmiddel schrijft een gewone link naar het item op het eigen bord (`https://dev.azure.com/<organisatie>/<project>/_workitems/edit/<nummer>`) en legt daarnaast de echte link (Predecessor, Successor of Related) op het item.
 
 ## Geblokkeerd
 
@@ -79,14 +79,14 @@ Refinement doen we samen, in de refinementsessie. Een AI-hulpmiddel bereidt die 
 
 - Elk nummer van een item is een klikbare link met titel.
 - Gebruik echte opmaak: kopjes, genummerde lijsten, witregels. Geen blok tekst. Via de API schrijft het hulpmiddel HTML met alinea's en lijsten.
-- Gebruik geen interne term zonder uitleg. Voorbeelden uit ons project: L-reeks, worker, Blob, poorten, nachtelijke run. Zeg wat het voor de gebruiker betekent, of laat het weg.
+- Gebruik geen interne term zonder uitleg. Voorbeelden: L-reeks, worker, Blob, poorten, nachtelijke run. Zeg wat het voor de gebruiker betekent, of laat het weg.
 - Een correctie gaat de beschrijving of de eerste comment in, met "Bijgewerkt op <datum>: ...". Plaats geen losse correctie die de lezer zelf met de eerste comment moet combineren.
 - Een beantwoorde vraag gaat de beschrijving in. De comment krijgt één regel: "Besloten op <datum>, verwerkt in de beschrijving."
 - Detail dat alleen de bouwer nodig heeft, gaat naar een taak of de wiki, met een link.
 
 ## Voorbeeld: zo nu, zo volgens de standaard
 
-De voorbeelden komen van #120 Inschrijving vastleggen in het ledenportaal en #135 Ledenimport uit het oude systeem.
+De voorbeelden zijn verzonnen: #120 Inschrijving vastleggen in het ledenportaal en #135 Ledenimport uit het oude systeem. Ze tonen de vorm, niet de inhoud.
 
 ### Vraag 1 op #120
 
@@ -94,12 +94,12 @@ Nu: "1. Eén ledenmodel met L-reeks?"
 
 Volgens de standaard:
 
-Vraag 1 (bij punt 1): Hoe slaan we een inschrijving op die een accountmanager in het ledenportaal vastlegt?
+Vraag 1 (bij punt 1): Hoe slaan we een inschrijving op die een medewerker in het ledenportaal vastlegt?
 
-De matching werkt nu alleen met opdrachten uit het oude systeem en Webshop. Volgens de story komt een inschrijving uit het ledenportaal in de tabellen van de intake. Daar doet hij niet mee in de matching van elke nacht en staat hij niet in Leden.
+De controle van elke nacht werkt nu alleen met leden uit het oude systeem en de webshop. Volgens de story komt een inschrijving uit het ledenportaal in de tabellen van de aanmelding. Daar doet hij niet mee in die controle en staat hij niet in Leden.
 
-- Optie A: de inschrijving wordt een gewone opdracht in het ledenportaal, met eigen nummers (L1, L2, ...). Gevolg: hij staat in Leden, wordt elke nacht gematcht en volgt dezelfde regels als een opdracht uit het oude systeem (Onvolledig, Gesloten).
-- Optie B: de inschrijving blijft in de tabellen van de intake, zoals de story nu zegt. Gevolg: hij wordt niet gematcht en staat niet in Leden, tot dat apart gebouwd is.
+- Optie A: de inschrijving wordt een gewoon lid in het ledenportaal, met eigen nummers (L1, L2, ...). Gevolg: hij staat in Leden, wordt elke nacht gecontroleerd en volgt dezelfde regels als een lid uit het oude systeem (Onvolledig, Opgezegd).
+- Optie B: de inschrijving blijft in de tabellen van de aanmelding, zoals de story nu zegt. Gevolg: hij wordt niet gecontroleerd en staat niet in Leden, tot dat apart gebouwd is.
 
 Advies: optie A. Beslist door: de product owner, in de volgende refinement.
 
@@ -109,25 +109,25 @@ Nu: "3. Welk veld voor de volledigheidsindicator?"
 
 Volgens de standaard:
 
-Vraag 3 (bij punt 6): Welke tekst meet de volledigheidsindicator bij een inschrijving uit het ledenportaal?
+Vraag 3 (bij punt 6): Welke gegevens meet de volledigheidsindicator bij een inschrijving uit het ledenportaal?
 
-De volledigheidsindicator uit #12 Inschrijving controleren waarschuwt als een inschrijving te weinig tekst heeft om goed te matchen. Hij meet nu de interne beschrijving uit het oude systeem. Een inschrijving die in het ledenportaal is vastgelegd, heeft dat veld niet.
+De volledigheidsindicator uit #12 Inschrijving controleren waarschuwt als een inschrijving te weinig gegevens heeft om het lid goed in te delen. Hij meet nu het opmerkingenveld uit het oude systeem. Een inschrijving die in het ledenportaal is vastgelegd, heeft dat veld niet.
 
-- Optie A: de omschrijving plus de eisenlijst. Gevolg: de waarschuwing werkt op dezelfde manier voor inschrijvingen uit het ledenportaal.
-- Optie B: alleen de omschrijving. Gevolg: een inschrijving met een volledige eisenlijst maar een korte omschrijving krijgt toch de waarschuwing.
+- Optie A: de omschrijving plus de lijst met voorkeuren. Gevolg: de waarschuwing werkt op dezelfde manier voor inschrijvingen uit het ledenportaal.
+- Optie B: alleen de omschrijving. Gevolg: een inschrijving met een volledige lijst voorkeuren maar een korte omschrijving krijgt toch de waarschuwing.
 
 Advies: optie A. Beslist door: de product owner, in de volgende refinement.
 
 ### Afhankelijkheden op #135
 
-Nu: een regel met zes nummers zonder link, en geen link op het item.
+Nu: een regel met vier nummers zonder link, en geen link op het item.
 
 Volgens de standaard, als links op het item en zo in de tekst:
 
-- Predecessor #118 Lid en lidmaatschap: de migratie vult de leden, contactpersonen en inschrijvingen die deze feature bouwt.
-- Predecessor #127 Marketing consent contactpersonen: de migratie mag geen consent-mail versturen.
-- Predecessor #124 Optiesets beheren in Beheer: de keuzelijsten starten met de waarden uit het oude systeem.
-- Successor #140 Go-live: Ledenportaal leidend voor leden en inschrijvingen: de go-live wacht op de definitieve migratie.
+- Predecessor #118 Lid en lidmaatschap: de import vult de leden en lidmaatschappen die deze feature bouwt.
+- Predecessor #127 Toestemming nieuwsbrief: de import mag geen nieuwsbrief versturen.
+- Predecessor #124 Keuzelijsten beheren: de keuzelijsten starten met de waarden uit het oude systeem.
+- Successor #140 Go-live: ledenportaal leidend voor leden: de go-live wacht op de definitieve import.
 
 ## Werken met een AI-hulpmiddel
 
@@ -148,14 +148,7 @@ Iedereen die items met Claude of een ander hulpmiddel schrijft, geeft het hulpmi
 7. De tekst heeft kopjes en lijsten, geen blok tekst.
 8. Besluiten staan in de beschrijving, niet alleen in een comment.
 
-## Nog samen te beslissen
-
-- Wie de Definition of Ready vaststelt: de product owner alleen, of de product owner en het team samen.
-- Waar deze standaard staat en wie hem bijhoudt: in de wiki van het project of in dit document.
-- Passen we bestaande open items aan, of alleen nieuwe? Voorstel: alleen de items die in de volgende refinement komen.
-
 ## Bronnen
 
 - Track dependencies by using Delivery Plans, Microsoft Learn, gelezen op 5 december 2026.
 - Link types reference, Microsoft Learn, gelezen op 5 december 2026.
-- Bord example-org: de beschrijving en de linktypen van de feature Ledenimport uit het oude systeem, en de velden van Feature en User Story, gelezen via de REST API op 5 december 2026.
