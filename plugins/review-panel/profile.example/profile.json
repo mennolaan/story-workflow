@@ -2,7 +2,7 @@
   "name": "acme-orders",
   "baseRef": "origin/main",
   "prHost": "github",
-  "harnessPaths": [".github/workflows/"],
+  "harnessPaths": [".github/workflows/", "REVIEW.md", "review-architecture.md"],
   "deepHeads": ["delivery", "dependency", "identity", "parity", "situate", "reach", "falsify"],
   "planHeads": ["delivery", "conform", "situate"]
 }

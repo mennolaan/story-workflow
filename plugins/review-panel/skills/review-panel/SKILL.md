@@ -78,6 +78,11 @@ prompts and reads CLAUDE.md and AGENTS.md for the repo rules.
 `scripts/profile.sh show` prints the resolved profile. The example profile
 is `${CLAUDE_PLUGIN_ROOT}/profile.example/`.
 
+The panel does not read `REVIEW.md` (the rules file of Anthropic's managed Code
+Review). A repo shares its architecture rules with that review through a root
+`review-architecture.md` that `context.md` names; the plugin README describes
+the convention.
+
 ## Model and effort policy
 
 - Session: a high-capability model at `high`. This skill pins the judge turn
