@@ -165,6 +165,59 @@ Print the resolved profile:
 "<plugin root>/skills/review-panel/scripts/profile.sh" show
 ```
 
+### One rules file for the panel and Anthropic's Code Review
+
+Anthropic's managed Code Review reads a `REVIEW.md` at the repo root. It runs on GitHub pull requests only, and the local `/code-review` command does not read `REVIEW.md` (<https://code.claude.com/docs/en/code-review-customize.md>, read 2026-12-07). The panel does not read `REVIEW.md` either. To give both reviewers the same architecture rules, keep the rules in one file that each of them points at:
+
+1. Put the rules in `review-architecture.md` at the repo root, one rule per line with a stable id:
+
+   ```markdown
+   # Architecture rules
+
+   - ARCH-001: an order total is computed once, on the server.
+   - ARCH-002: every external call has a timeout and a retry budget.
+   ```
+
+2. Include that file from `REVIEW.md`, for the managed review. An included file must sit at the repo root, beside `REVIEW.md`:
+
+   ```markdown
+   # Review instructions
+
+   ## Always check
+
+   A finding that breaks an architecture rule names the rule id.
+
+   @review-architecture.md
+   ```
+
+3. Name the same file in `context.md` of the review profile, for the panel:
+
+   ```markdown
+   Architecture rules that bind the change: `review-architecture.md` at the repo root. Read it in full. A finding that breaks one of its rules cites the rule id and its `path:line` in that file.
+   ```
+
+4. Add both files to `harnessPaths` in `profile.json`, so a change to the rules shows up as a harness change:
+
+   ```json
+   "harnessPaths": ["REVIEW.md", "review-architecture.md"]
+   ```
+
+Keep each kind of rule in its own place:
+
+| Rule | File |
+|---|---|
+| Architecture rules, with ids | `review-architecture.md` |
+| What Important means, the cap on nits, what the managed review skips | `REVIEW.md` |
+| What the panel's finders skip in this repo | `context.md` |
+| The panel's severity order and required checks | `judge.md` |
+
+The panel's judge owns severity, so do not copy a nit cap or a "do not report" list from `REVIEW.md` into `context.md` without reading it against the panel's own exclusions.
+
+Limits of this convention:
+
+- The managed review reads `REVIEW.md` from the base branch of the pull request, and resolves `@` lines only when the default branch is protected. The panel reads `context.md` and `review-architecture.md` from the checkout under review. A pull request that edits the rules is therefore reviewed by the panel under its own edit; `HARNESS_CHANGED` warns about it and does not block.
+- Every finder gets the rules through `context.md`. For a dedicated conformance pass over them in a deep review, add `conform` to `deepHeads`.
+
 ## Check it
 
 ```bash
